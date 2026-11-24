@@ -164,6 +164,21 @@ c(xm, mean(x, trim = 0.10))
 
 Many R package developers write help files using the R package [roxygen2](https://cran.r-project.org/package=roxygen2), which generates `.Rd` files from comments in the corresponding `.R` files. However, in this guide we only consider `.Rd` files, because the help files for the base distribution are written and edited directly in `.Rd` format.
 
+### Checking an Rd file
+
+After editing a help file, run `tools::checkRd()` to check its structure. For the
+`mean.Rd` example above, run this from the root of your R source checkout:
+
+```r
+tools::checkRd("src/library/base/man/mean.Rd")
+```
+
+The diagnostics can flag missing required sections, repeated sections or
+unnecessary braces. When a diagnostic gives a line number, inspect that part of
+the source, edit the file and run the check again. The [R manual entry for
+`checkRd`](https://stat.ethz.ch/R-manual/R-devel/library/tools/html/checkRd.html)
+explains the diagnostic levels and how the check handles encodings.
+
 ## R manuals
 
 While R help files use the `.Rd` format, the official R manuals are written in [GNU Texinfo](https://www.gnu.org/software/texinfo/) (`.texi` files). 
