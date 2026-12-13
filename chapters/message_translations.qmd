@@ -53,14 +53,13 @@ the `stats` package.
 The 'base' package has two exceptions to the basic pattern described
 above. The first is the domain for messages produced by the C code which
 is the fundamental backing of R itself (especially, but not exclusively,
-the C code under ./src/main[\^The file `./po/POTFILES` is the canonical
-source of files searched. Note that while, technically, it is possible
-to support translations in Fortran code, R does not currently do so.
-Only a handful of messages are produced by Fortran routines in the R
-sources.]). The associated `.pot` file is `R.pot` and is found in
-`./src/library/base/po`.
-R-base.pot`is a normal`.pot`file because base has a normal`R\`
-directory.
+the C code under `./src/main`).^[The file `./po/POTFILES` is the
+canonical source of files searched. Note that while, technically, it is
+possible to support translations in Fortran code, R does not currently do
+so. Only a handful of messages are produced by Fortran routines in the R
+sources.] The associated `.pot` file is `R.pot` and is found in
+`./src/library/base/po`. (`R-base.pot` is a normal `.pot` file because
+base has a normal `R` directory.)
 
 The second is the domain for the Windows R GUI, i.e., the text in the
 menus and elsewhere in the R GUI program available for running R on
@@ -121,9 +120,9 @@ Some messages will have different translations depending on some input
 determined at run time (e.g., the `length()` of an input object or the
 `nrow()` of a `data.frame`). This presents a challenge for translation,
 because different languages have different rules for how to pluralize
-different ordinal numbers[\^See the [relevant
+different numbers.^[See the [relevant
 section](https://www.gnu.org/software/gettext/manual/html_node/Plural-forms.html)
-of the `gettext` manual]. For example, English typically adds `s` to any
+of the `gettext` manual.] For example, English typically adds `s` to any
 quantity of items besides 1 (1 dog, 2 dog`s`, 100 dog`s`, even 0
 dog`s`). Chinese typically does not alter the word itself in similar
 situations (一只狗, 两只狗, 一百只狗, 零只狗); Arabic has *six*
@@ -159,7 +158,7 @@ msgstr[1] "Įspėjantys pranešimai:\n"
 msgstr[2] "Įspėjančių pranešimų:\n"
 ```
 
-This corresponds to the 3 different ways to pluralize words in Polish.
+This corresponds to the 3 different ways to pluralize words in Lithuanian.
 
 What do `0`, `1`, and `2` correspond to, exactly? Ideally, this will be
 clear to native speakers of the language, but for clarity, it is the
